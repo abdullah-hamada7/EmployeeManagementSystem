@@ -1,0 +1,26 @@
+CREATE TABLE Departments (
+    ID INT IDENTITY(1,1) PRIMARY KEY,
+    Name NVARCHAR(100) NOT NULL,
+    Location NVARCHAR(100)
+);
+GO
+
+CREATE TABLE Employees (
+    ID INT IDENTITY(1,1) PRIMARY KEY,
+    FirstName NVARCHAR(50) NOT NULL,
+    LastName NVARCHAR(50) NOT NULL,
+    Email NVARCHAR(100) UNIQUE NOT NULL,
+    Salary DECIMAL(18, 2) NOT NULL,
+    DepartmentID INT,
+    CreatedAt DATETIME DEFAULT GETDATE(),
+    FOREIGN KEY (DepartmentID) REFERENCES Departments(ID)
+);
+GO
+
+CREATE TABLE EmployeeAudit (
+    ID INT IDENTITY(1,1) PRIMARY KEY,
+    EmployeeID INT,
+    Action NVARCHAR(50),
+    ActionDate DATETIME DEFAULT GETDATE()
+);
+GO

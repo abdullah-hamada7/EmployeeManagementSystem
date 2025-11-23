@@ -1,0 +1,11 @@
+services:
+  mssql:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: mssql_server
+    environment:
+      - ACCEPT_EULA=Y
+      - MSSQL_SA_PASSWORD=Admin@12345
+    ports:
+      - "1433:1433"
+    volumes:
+      - ./database:/docker-entrypoint-initdb.d

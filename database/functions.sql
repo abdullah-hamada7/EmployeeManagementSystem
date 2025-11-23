@@ -1,0 +1,7 @@
+CREATE FUNCTION fn_CalculateYearlyBonus (@Salary DECIMAL(18, 2))
+RETURNS DECIMAL(18, 2)
+AS
+BEGIN
+    RETURN @Salary * 0.10;
+END;
+GO
